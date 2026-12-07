@@ -5,6 +5,7 @@ import (
 	"GoShop/compras"
 	"GoShop/productos"
 	"fmt"
+	"strings"
 )
 
 func main() {
@@ -32,62 +33,106 @@ func main() {
 
 		case 2:
 
-			var subtotales []float64
-			var codigo int
-			var cantidad int
-			var continuar string
+			// Crear un nuevo objeto Carrito.
+			miCarrito := carrito.NuevoCarrito()
 
-			continuar = "s"
+			continuar := "s"
 
-			for continuar == "s" {
+			for strings.ToLower(continuar) == "s" {
 
 				productos.MostrarProductos()
+
+				var codigo int
+				var cantidad int
 
 				fmt.Print("\nIngrese el codigo del producto: ")
 				fmt.Scan(&codigo)
 
-				if !productos.ProductoValido(codigo) {
-					fmt.Println("Error: el producto seleccionado no existe.")
-					fmt.Println("Por favor, seleccione un codigo del 1 al 4.")
+				// Buscar el producto y controlar errores.
+				producto, err := productos.ObtenerProducto(codigo)
+
+				if err != nil {
+					fmt.Println("Error:", err)
 					continue
 				}
 
+				// Validar la cantidad.
 				for {
 					fmt.Print("Ingrese la cantidad: ")
 					fmt.Scan(&cantidad)
 
-					if carrito.ValidarCantidad(cantidad) {
+					err := miCarrito.AgregarProducto(producto, cantidad)
+
+					if err == nil {
 						break
 					}
 
-					fmt.Println("Cantidad no valida. Intente nuevamente.")
+					fmt.Println("Error:", err)
 				}
 
-				nombre := productos.ObtenerNombre(codigo)
-				precio := productos.ObtenerPrecio(codigo)
-
-				subtotal := carrito.CalcularSubtotal(precio, cantidad)
-
-				subtotales = append(subtotales, subtotal)
-
-				fmt.Println("\nProducto:", nombre)
-				fmt.Println("Precio: $", precio)
+				fmt.Println("\nProducto:", producto.Nombre())
+				fmt.Printf("Precio: $%.2f\n", producto.Precio())
 				fmt.Println("Cantidad:", cantidad)
-				fmt.Printf("Subtotal: $%.2f\n", subtotal)
+				fmt.Printf("Subtotal: $%.2f\n",
+					producto.Precio()*float64(cantidad))
 
 				fmt.Print("\nDesea agregar otro producto? (s/n): ")
 				fmt.Scan(&continuar)
 			}
 
-			if len(subtotales) > 0 {
+			// Comprobar que el carrito tenga productos.
+			if miCarrito.ObtenerCantidad() > 0 {
 
-				subtotalGeneral := carrito.CalcularTotalCarrito(subtotales)
+				subtotal := miCarrito.CalcularSubtotal()
 
-				iva := compras.CalcularIVA(subtotalGeneral)
+				// Crear el objeto IVA.
 
-				total := compras.CalcularTotal(subtotalGeneral, iva)
+				// Seleccionar el tipo de impuesto.
+				fmt.Println("\n===== TIPO DE IMPUESTO =====")
+				fmt.Println("1. IVA del 15 %")
+				fmt.Println("2. Compra exenta de IVA")
+				fmt.Print("Seleccione el impuesto: ")
 
-				compras.MostrarResumen(subtotalGeneral, iva, total)
+				var opcionImpuesto int
+				fmt.Scan(&opcionImpuesto)
+
+				// Declarar una variable de tipo interfaz.
+				var calculador compras.CalculadorImpuesto
+
+				switch opcionImpuesto {
+
+				case 1:
+					ivaCalculado, err := compras.NuevoIVA(15)
+
+					if err != nil {
+						fmt.Println("Error:", err)
+						continue
+					}
+
+					calculador = ivaCalculado
+
+				case 2:
+					calculador = &compras.ImpuestoExento{}
+
+				default:
+					fmt.Println("Tipo de impuesto no válido.")
+					continue
+				}
+
+				// Calcular el impuesto mediante polimorfismo.
+				iva, err := compras.CalcularImpuesto(calculador, subtotal)
+
+				if err != nil {
+					fmt.Println("Error:", err)
+					continue
+				}
+
+				// Calcular el total de la compra.
+				total := compras.CalcularTotal(subtotal, iva)
+
+				compras.MostrarResumen(subtotal, iva, total)
+
+				compras.MostrarResumen(subtotal, iva, total)
 
 			} else {
 				fmt.Println("No se agregaron productos.")
