@@ -26,7 +26,6 @@ func NuevoCarrito() *Carrito {
 
 // AgregarProducto incorpora un producto al carrito.
 func (c *Carrito) AgregarProducto(p *productos.Producto, cantidad int) error {
-
 	if p == nil {
 		return errors.New("el producto no puede ser nulo")
 	}
@@ -35,6 +34,15 @@ func (c *Carrito) AgregarProducto(p *productos.Producto, cantidad int) error {
 		return errors.New("la cantidad debe ser mayor que cero")
 	}
 
+	// Si el producto ya existe, aumenta su cantidad.
+	for i := range c.items {
+		if c.items[i].producto == p {
+			c.items[i].cantidad += cantidad
+			return nil
+		}
+	}
+
+	// Si es un producto nuevo, lo agrega al carrito.
 	item := ItemCarrito{
 		producto: p,
 		cantidad: cantidad,
@@ -52,14 +60,13 @@ func (c *Carrito) ObtenerItems() []ItemCarrito {
 	return copia
 }
 
-// ObtenerCantidad devuelve la cantidad de productos agregados.
+// ObtenerCantidad devuelve el número de productos diferentes.
 func (c *Carrito) ObtenerCantidad() int {
 	return len(c.items)
 }
 
 // CalcularSubtotal calcula el importe de todos los productos.
 func (c *Carrito) CalcularSubtotal() float64 {
-
 	total := 0.0
 
 	for _, item := range c.items {

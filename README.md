@@ -1,239 +1,154 @@
-# 🛒 GoShop
-### Sistema de Gestión de Comercio Electrónico
+# GoShop – Sistema de Comercio Electrónico
 
-<p align="center">
-  **Proyecto académico desarrollado en Go (Golang)**
+**Proyecto académico individual**  
+**Lenguaje:** Go (Golang)  
+**Fecha:** 14 de diciembre de 2026  
+**Autor:** Alexander Macias  
+**Repositorio:** https://github.com/LexMau/GoShop.git
 
-Aplicación de consola que simula las operaciones básicas de una tienda virtual mediante programación orientada a objetos.
-</p>
+## 1. Descripción del proyecto
 
----
+GoShop es un sistema de comercio electrónico desarrollado en Go, cuyo propósito es integrar funcionalidades de gestión de productos, administración de un carrito de compras, procesamiento de compras y comunicación mediante servicios web.
 
-## 📌 Descripción del proyecto
+El proyecto aplica conceptos de programación orientada a objetos, modularidad, concurrencia, serialización de datos y desarrollo de servicios HTTP y REST.
 
-**GoShop** es un sistema de gestión de comercio electrónico desarrollado con el lenguaje de programación Go. Permite consultar un catálogo de productos, agregar artículos a un carrito de compras, seleccionar cantidades y calcular automáticamente los valores de una compra.
+## 2. Objetivo general
 
-El proyecto aplica conceptos de programación orientada a objetos, estructuras de datos, encapsulación, manejo de errores e interfaces.
+Desarrollar un sistema de comercio electrónico modular que permita gestionar productos y compras, integrando herramientas y conceptos del lenguaje Go para resolver operaciones propias de una aplicación comercial.
 
-## 🎯 Objetivos
+## 3. Funcionalidades principales
 
-- Implementar estructuras y métodos utilizando Go.
-- Aplicar encapsulación mediante atributos privados.
-- Utilizar métodos getters y setters.
-- Implementar constructores y validaciones.
-- Incorporar manejo de errores.
-- Desarrollar interfaces y demostrar polimorfismo.
-- Organizar el código mediante paquetes independientes.
+- Visualización y administración de productos.
+- Registro y validación de productos.
+- Agregación de productos al carrito.
+- Cálculo de subtotales e impuestos.
+- Procesamiento de compras.
+- Almacenamiento y recuperación de información mediante JSON.
+- Consumo de servicios HTTP externos.
+- Servidor REST para gestionar las operaciones del sistema.
+- Ejecución de tareas concurrentes mediante goroutines, canales y operaciones atómicas.
 
-## ⚙️ Tecnologías utilizadas
+## 4. Servicios web REST
 
-| Tecnología | Aplicación |
-|---|---|
-| Go (Golang) | Lenguaje de programación |
-| GoLand | Entorno de desarrollo |
-| Git | Control de versiones |
-| GitHub | Repositorio del proyecto |
+El servidor REST utiliza el puerto 8080 y ofrece ocho operaciones:
 
-## ✨ Funcionalidades principales
+| N.º | Método | Endpoint | Funcionalidad |
+|---|---|---|---|
+| 1 | GET | `/productos` | Consultar catálogo |
+| 2 | POST | `/productos` | Registrar productos |
+| 3 | PUT | `/productos` | Actualizar productos |
+| 4 | DELETE | `/productos?id=3` | Eliminar productos |
+| 5 | GET | `/productos/1` | Consultar detalle |
+| 6 | GET | `/carrito` | Consultar carrito |
+| 7 | POST | `/carrito` | Agregar productos al carrito |
+| 8 | POST | `/compras` | Procesar compras |
 
-| Funcionalidad | Descripción |
-|---|---|
-| 📦 Catálogo | Visualización de productos disponibles |
-| 🛍️ Carrito | Agregar productos y cantidades |
-| 🧮 Subtotales | Cálculo automático por producto |
-| 💰 IVA | Aplicación del impuesto académico del 15 % |
-| 🆓 Compra exenta | Cálculo sin impuesto |
-| ⚠️ Validaciones | Control de datos y operaciones incorrectas |
-| 📋 Resumen | Presentación del total de la compra |
+Los servicios permiten consultar información, administrar productos, gestionar el carrito y calcular el total de una compra con el porcentaje de IVA indicado.
 
-## 🏗️ Estructura del proyecto
+## 5. Tecnologías utilizadas
+
+- **Go:** lenguaje principal de desarrollo.
+- **JSON:** formato de serialización e intercambio de información.
+- **HTTP:** comunicación con servicios externos.
+- **REST:** arquitectura para exponer funcionalidades del aplicativo.
+- **Goroutines:** ejecución concurrente.
+- **Canales:** comunicación entre goroutines.
+- **Operaciones atómicas:** gestión segura de operaciones compartidas.
+- **PowerShell:** ejecución y pruebas de los servicios en Windows.
+
+## 6. Estructura del proyecto
 
 ```text
 GoShop/
 │
+├── carrito/
+├── compras/
+├── concurrencias/
+├── httpclient/
+├── json/
+├── productos/
+├── rest/
+│
 ├── main.go
 ├── go.mod
-├── README.md
-│
-├── productos/
-│   ├── productos.go
-│   └── productos_test.go
-│
-├── carrito/
-│   ├── carrito.go
-│   └── carrito_test.go
-│
-└── compras/
-    ├── compras.go
-    └── compras_test.go
+└── README.md
 ```
 
-### 📂 Descripción de los módulos
+Cada paquete contiene funcionalidades específicas para facilitar la organización, mantenimiento y reutilización del código.
 
-**1. Productos (`productos/`)**
+## 7. Requisitos de instalación
 
-Administra el catálogo de artículos. Implementa la estructura `Producto`, constructores, métodos getters, setters y validaciones.
+- Go 1.21 o superior.
+- Visual Studio Code u otro editor compatible.
+- PowerShell o una terminal.
+- Conexión a Internet para probar el cliente HTTP externo.
 
-**2. Carrito (`carrito/`)**
+## 8. Instalación y ejecución
 
-Gestiona los productos seleccionados, almacena cantidades mediante slices y calcula los subtotales de cada artículo y de la compra.
-
-**3. Compras (`compras/`)**
-
-Administra el cálculo de impuestos mediante interfaces. Implementa las estructuras `IVA` e `ImpuestoExento`.
-
-**4. Programa principal (`main.go`)**
-
-Coordina el funcionamiento del sistema mediante un menú interactivo y conecta los diferentes paquetes.
-
-## 🧠 Conceptos de POO implementados
-
-### 1. Structs y métodos
-
-Se utilizan estructuras para representar los objetos principales del sistema, como productos, carritos e impuestos.
-
-### 2. Encapsulación
-
-Los atributos privados comienzan con letra minúscula, evitando su modificación directa desde otros paquetes.
-
-### 3. Métodos Getters y Setters
-
-Permiten consultar y modificar los atributos de los objetos de manera controlada.
-
-### 4. Constructores
-
-Se utilizan funciones constructoras para inicializar objetos y validar sus datos.
-
-### 5. Manejo de errores
-
-Se implementan validaciones y mensajes de error para controlar situaciones como:
-
-- Productos inexistentes.
-- Cantidades iguales o menores que cero.
-- Nombres vacíos.
-- Precios inválidos.
-- Porcentajes de impuestos incorrectos.
-- Subtotales negativos.
-
-### 6. Interfaces y polimorfismo
-
-Se implementó la interfaz `CalculadorImpuesto`, que define el método `Calcular()`.
-
-Sus implementaciones son:
-
-- `IVA`: calcula el impuesto del 15 %.
-- `ImpuestoExento`: establece un impuesto del 0 %.
-
-Ambas estructuras implementan la misma interfaz, pero producen resultados diferentes. Esto demuestra el polimorfismo mediante interfaces en Go.
-
-## 💵 Ejemplo de funcionamiento
-
-Se realiza una compra con los siguientes productos:
-
-| Producto | Cantidad | Subtotal |
-|---|---:|---:|
-| Laptop | 1 | $650.00 |
-| Mouse | 2 | $30.00 |
-| Teclado | 1 | $25.00 |
-| **Subtotal** | | **$705.00** |
-
-### Compra con IVA del 15 %
-
-```text
-Subtotal: $705.00
-IVA:      $105.75
-TOTAL:    $810.75
-```
-
-### Compra exenta de IVA
-
-```text
-Subtotal: $705.00
-IVA:      $0.00
-TOTAL:    $705.00
-```
-
-> Nota: El 15 % se utiliza como supuesto académico para demostrar el funcionamiento del sistema.
-
-## 🚀 Instalación y ejecución
-
-### Requisitos previos
-
-- Tener Go instalado.
-- Contar con GoLand o Visual Studio Code.
-- Descargar o clonar el proyecto.
-
-### 1. Clonar el repositorio
+Clonar el repositorio:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone [URL_DEL_REPOSITORIO]
 ```
 
-### 2. Acceder a la carpeta
+Ingresar a la carpeta:
 
 ```bash
 cd GoShop
 ```
 
-### 3. Ejecutar el sistema
+Ejecutar el programa:
 
 ```bash
 go run .
 ```
 
-## 🧪 Pruebas y verificación
+## 9. Ejecución de pruebas
 
-Para comprobar el funcionamiento del proyecto se utilizan los siguientes comandos:
-
-**Aplicar formato:**
+Para ejecutar todas las pruebas:
 
 ```bash
-go fmt ./...
+go test -count=1 ./...
 ```
 
-**Compilar el proyecto:**
+Para compilar todos los paquetes:
 
 ```bash
 go build ./...
 ```
 
-**Analizar posibles errores:**
+Para analizar el código:
 
 ```bash
 go vet ./...
 ```
 
-**Ejecutar las pruebas automatizadas:**
+## 10. Resultados de las pruebas
 
-```bash
-go test ./...
-```
+Durante la verificación del proyecto se obtuvieron los siguientes resultados:
 
-Las pruebas automatizadas permiten verificar la creación de productos, validaciones, operaciones del carrito y cálculos de impuestos.
+- Las pruebas automatizadas de los paquetes finalizaron correctamente.
+- La compilación completa se realizó sin errores.
+- El análisis estático mediante `go vet` finalizó sin advertencias.
+- Se verificaron manualmente las operaciones REST.
+- Se comprobó el almacenamiento y recuperación de información JSON.
+- Se comprobó el consumo de un servicio HTTP externo.
+- Se verificó el cálculo de una compra con IVA y el vaciado posterior del carrito.
 
-## ⚠️ Limitaciones del proyecto
+## 11. Limitaciones
 
-- Aplicación desarrollada para consola.
-- Catálogo de productos definido en el código.
-- No utiliza una base de datos.
-- No conserva información después de cerrar el programa.
-- No procesa pagos electrónicos reales.
-- No administra envíos ni cuentas de usuario.
+- La información del catálogo, carrito y compras del servidor REST se mantiene en memoria.
+- El sistema todavía no utiliza una base de datos persistente.
+- El cliente HTTP depende de la disponibilidad del servicio externo.
+- La ejecución del detector de condiciones de carrera requiere un compilador C compatible con CGO en el entorno utilizado.
+- El proyecto constituye una implementación académica y no una plataforma comercial lista para producción.
 
-## 👨‍💻 Autor
+## 12. Conclusión
 
-**Alexander Mauricio Macias Medina**
+El desarrollo de GoShop permitió integrar diferentes conceptos de programación en Go mediante una aplicación práctica de comercio electrónico. Durante su implementación se trabajó con estructuras, funciones, paquetes, interfaces, manejo de errores, concurrencia, serialización JSON y servicios web.
 
-Universidad Internacional del Ecuador
+Las pruebas realizadas permitieron verificar el funcionamiento de las principales operaciones del sistema y comprobar la comunicación entre sus diferentes módulos.
 
-Asignatura: Programación con Go
+El proyecto también permitió identificar aspectos que podrían mejorarse en futuras versiones, especialmente la incorporación de una base de datos, autenticación de usuarios, persistencia de compras y mecanismos adicionales de seguridad.
 
-Proyecto académico: GoShop – Sistema de Gestión de Comercio Electrónico.
-
----
-
-<p align="center">
-  **GoShop | Desarrollado con Go 💙**
-
-*Aplicando programación orientada a objetos en un sistema real de ejemplo.*
-</p>
+**GoShop representa la integración práctica de los conocimientos adquiridos durante la asignatura.**
